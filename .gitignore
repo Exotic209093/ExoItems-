@@ -1,0 +1,11 @@
+build/
+*.obj
+*.iobj
+*.ipdb
+*.pdb
+*.exp
+*.lib
+*.tlog
+*.recipe
+ArkApi/Plugins/ExoItems/ExoItems.dll
+ArkApi/Plugins/ExoItems/config.json

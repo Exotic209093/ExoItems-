@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "general": {
+    // Multiplies effective carry weight. 0.5 = item counts as 50% weight on players/dinos.
+    // Deprecated alias still accepted: default_weight_scale
+    "default_weight_multiplier": 0.5,
+    "show_block_messages": true,
+    "blueprint_craft_limits": {
+      // "any" applies when no quality-specific value exists.
+      "primitive": 20,
+      "ramshackle": 30,
+      "apprentice": 40,
+      "journeyman": 50,
+      "mastercraft": 60,
+      "ascendant": 70,
+      "tek": 10
+    }
+  },
+  "messages": {
+    "sender_name": "ExoItems",
+    "blocked_item": "{item} is blocked on this server.",
+    "blocked_blueprint": "{item} blueprint is blocked on this server.",
+    "blocked_engram": "{item} engram is blocked on this server.",
+    "blocked_use": "{item} cannot be used here.",
+    "blocked_upload": "{item} cannot be uploaded to ARK Data.",
+    "use_upload_command": "You are carrying item(s) that require {command} before transfer. The command is active for {seconds} seconds.",
+    "upload_command_expired": "The {command} command can only be used while viewing a tribute terminal or shortly after a blocked transfer attempt.",
+    "uploads_disabled": "Plugin uploads are disabled on this server.",
+    "downloads_disabled": "Plugin downloads are disabled on this server.",
+    "no_uploadable_items": "You have no plugin-uploadable items.",
+    "items_uploaded": "Uploaded {count} item(s). Use {command} on another server to retrieve them.",
+    "items_uploaded_expire": "Uploaded {count} item(s). Use {command} on another server to retrieve them. Items expire after {minutes} minute(s).",
+    "upload_failed": "Failed to upload items: {details}",
+    "items_downloaded": "Downloaded {count} item(s).",
+    "items_download_none": "There were no uploaded items available to download.",
+    "items_download_partial": "Downloaded {count} item(s). {remaining} item(s) remain queued because they could not be added right now.",
+    "download_failed": "Failed to download items: {details}",
+    "pending_uploads": "SteamID {steamid} has {count} queued upload item(s)."
+  },
+  "permissions": {
+    "enabled": true,
+    "groups": {
+      "admins": [
+        "76561198000000001"
+      ],
+      "vip": [
+        "76561198000000002"
+      ]
+    },
+    "block_bypass_groups": [
+      "admins"
+    ],
+    "engram_bypass_groups": [
+      "admins"
+    ],
+    "tribute_upload_bypass_groups": [
+      "admins",
+      "vip"
+    ]
+  },
+  "mysql": {
+    // Required when cluster_uploads.enabled is true.
+    "enabled": false,
+    "driver": "MySQL ODBC 8.0 Unicode Driver",
+    "host": "127.0.0.1",
+    "port": 3306,
+    "database": "ark",
+    "username": "root",
+    "password": "",
+    "table_prefix": "exoitems_",
+    "connection_timeout_seconds": 5
+  },
+  "death_recovery": {
+    // Placeholder for the later death-saver implementation.
+    "enabled": false
+  },
+  "cluster_uploads": {
+    // This first cut persists uploaded item payloads to MySQL and restores them with /download.
+    // Chat commands are currently registered as /upload and /download.
+    "enabled": true,
+    "server_id": "TheIsland",
+    "upload_command": "/upload",
+    "download_command": "/download",
+    "command_active_seconds": 60,
+    "items_expire_after_minutes": 60,
+    "prompt_cooldown_seconds": 5,
+    "max_upload_items_per_command": 100,
+    "allow_same_server_download": false,
+    "uploads_enabled": true,
+    "downloads_enabled": true
+  },
+  "rules": [
+    {
+      "blueprint": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_MetalIngot.PrimalItemResource_MetalIngot'",
+      "weight_multiplier": 0.1,
+      "tribute_upload": "deny",
+      "allow_upload_bypass": true
+    },
+    {
+      "blueprint": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Weapons/PrimalItem_TekRifle.PrimalItem_TekRifle'",
+      "blueprint_craft_limits": {
+        "tek": 8
+      }
+    },
+    {
+      "blueprint": "Blueprint'/Game/PrimalEarth/CoreBlueprints/Items/Armor/Skin/PrimalItemSkin_MiniHLNA.PrimalItemSkin_MiniHLNA'",
+      "block_item": true,
+      "block_blueprint": true,
+      "block_engram": true,
+      "allow_block_bypass": false,
+      "allow_engram_bypass": false
+    }
+  ]
+}
